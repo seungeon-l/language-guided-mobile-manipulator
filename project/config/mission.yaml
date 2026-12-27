@@ -1,0 +1,45 @@
+# Settings. Values marked MEASURE are checked on the robot (try_action).
+# Other numbers (speeds, timeouts, hover height, ...) are constants at the top of align.py / pick.py.
+
+waypoints:            # x (m), y (m), yaw (rad) in the map frame
+  home:         [0.000,  0.000, -0.009]
+  bottom_left:  [0.560,  1.313,  3.089]
+  bottom_right: [0.583, -1.295, -3.082]
+  top_right:    [1.645, -0.946, -1.543]
+
+zones: [bottom_right, top_right, bottom_left]   # scan order
+
+# Zone of the button / hole if known on the day, else null.
+button_zone: null
+hole_zone: null
+
+lidar:
+  front_angle_deg: 180.0    # measured on /scan_raw: side walls at -90 / +90 when square
+  stop_dist: 0.20           # LiDAR reading to stop at (the LiDAR is unreliable under ~20 cm)
+  final_move: 0.12          # then drive this far straight, blind, by odometry
+
+# Action groups (*.d6a in /home/ubuntu/software/arm_pc/ActionGroups).
+# place_zone / insert_hole / stack: record only the motion down, gripper closed; the code opens it.
+# pick_cube: record only the motion down to the grasp pose, gripper open; the code closes it.
+action_groups:
+  carry: init
+  look_wall: look_wall
+  look_table: init           # same pose as carry
+  pick_cube: pick_cube
+  pick_cube_close1: pick_cube_close1   # second try after a failed pick
+  place_zone: place_zone
+  stack: stack
+  insert_hole: insert_hole
+  push_button: push_button
+
+arm:
+  ik_error_threshold: 0.02  # grasping.py's 0.5 is far too loose
+  cube_size: 0.03
+  gripper_empty_pulse: 520  # MEASURE: close with nothing held, read `grip`, set a bit below
+
+pick:
+  yolo_model: /home/ubuntu/ros2_ws/src/yolo_detector/checkpoints/best.pt
+  offset: [0.02, 0.04, 0.0] # x, y, z correction (start: GraspingNode's offsets); tune if picks miss
+  table_z: null             # MEASURE: fingertips on the table, read `tcp` z; null = use camera depth
+
+gemini_model: gemini-3.5-flash-lite
