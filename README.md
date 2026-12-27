@@ -8,9 +8,9 @@ A mobile robot that carries out spoken commands such as *"Switch the cube in the
 | --- | --- |
 | ![The robot visiting all three zones and avoiding an obstacle](docs/scan-tour.gif) | ![The robot aligning with the zone walls and stopping at the table](docs/docking.gif) |
 
-![Grasping a cube with YOLO, PnP and IK]
+![Grasping a cube with YOLO, PnP and IK](https://github.com/user-attachments/assets/1258ab19-1eb0-4e94-a32f-8df7f7b1cfe6)
 
-*Grasping: YOLO finds the cube's corners, PnP turns them into a 3D position, and IK moves the gripper there.*
+*Grasping: YOLO finds the cube's corners, PnP turns them into a 3D position, and IK moves the gripper there. (2x speedup)*
 
 ## Highlights
 
